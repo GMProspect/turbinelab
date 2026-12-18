@@ -1,0 +1,126 @@
+/* Walk controls share the existing palette and stay clear of the model. */
+.gallery-mode :is(.intro,.immersive-card,#run) { display: none }
+.gallery-mode #viewport canvas { cursor: grab }
+.gallery-mode #viewport canvas:active { cursor: grabbing }
+.gallery-mode :is(header,footer) { pointer-events: none }
+.gallery-mode :is(header,footer) :is(a,button) { pointer-events: auto }
+.gallery-mode .brand { text-shadow: 0 1px 6px #07191d80 }
+.gallery-mode #walk { border-color: #a5d8c3; color: #ade3cf; background: #24433e }
+#gallery { user-select: none }
+.gallery-guide {
+  position: fixed;
+  top: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  width: max-content;
+  max-width: 94vw;
+  padding: 10px 16px;
+  border-radius: 8px;
+  color: #e2f0eb;
+  background: #10252ce8;
+  pointer-events: none;
+}
+.gallery-guide strong { display: block; font-size: 14px; font-weight: 600; color: #a9e2cc; margin-bottom: 4px }
+.gallery-guide span { font-size: 12px; color: #c9dbda }
+.touch-tip { display: none }
+#stick, #illustrate {
+  --size: 124px;
+  --space: clamp(18px, 4vw, 56px);
+  position: fixed;
+  bottom: max(116px, 16vh);
+  touch-action: none;
+  box-shadow: 0 3px 18px #0003;
+}
+#stick {
+  display: grid;
+  place-items: center;
+  left: var(--space);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: #0a252bba;
+  border: 1px solid #a7d4caa6;
+  cursor: grab;
+}
+#stick span {
+  width: 38%;
+  height: 38%;
+  border-radius: 50%;
+  background: #aadfcf;
+  border: 2px solid #e0fff2;
+  box-shadow: 0 3px 10px #0004;
+  pointer-events: none;
+}
+#stick svg { position: absolute; inset: 0; fill: none; stroke: #dbf6ef; stroke-width: 2; pointer-events: none }
+#stick:active { cursor: grabbing; border-color: #e6fff6 }
+#stick:active span { background: #d5f9e2 }
+#illustrate {
+  right: var(--space);
+  border: 1px solid #d9fff4;
+  border-radius: 12px;
+  line-height: 1.45;
+  background: #ace1cd;
+  color: #082e2d;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 26px;
+  min-width: 124px;
+}
+#illustrate kbd { margin-right: 9px; padding: 1px 5px; border: 1px solid; border-radius: 4px }
+#illustrate small { display: block; font-size: 12px; font-weight: 400 }
+#illustrate[aria-pressed=true] { background: #183e40; color: #d4faeb }
+#illustrate:active { transform: scale(.97) }
+button { touch-action: manipulation }
+@media (max-width: 1190px) {
+  .gallery-guide { top: 97px }
+}
+@media (pointer: coarse), (max-width: 720px) {
+  .desktop-tip, #illustrate kbd { display: none }
+  .gallery-guide .touch-tip { display: inline }
+  .gallery-guide { padding: 9px 12px; top: 74px }
+  .gallery-guide strong { font-size: 13px }
+  .gallery-mode header { left: 14px; right: 14px; gap: 6px }
+  .gallery-mode .brand { letter-spacing: .5px }
+  .gallery-mode #about { font-size: 12px; min-height: 42px; padding: 8px 10px }
+  #stick, #illustrate { bottom: calc(104px + env(safe-area-inset-bottom)); --space: 16px }
+  .actions { gap: 4px; padding: 5px; flex-wrap: wrap; max-width: calc(100vw - 8px); justify-content: center }
+  .actions button { padding: 8px; font-size: 11px; min-height: 40px; white-space: nowrap }
+  .gallery-mode .actions button { min-width: 44px; min-height: 44px; font-size: 12px }
+  footer { gap: 8px; bottom: calc(12px + env(safe-area-inset-bottom)) }
+  .gallery-mode footer span { color: #b8d1ca; background: #0b2128cc; padding: 2px 6px }
+}
+@media (max-width: 370px) {
+  .gallery-mode .actions button { font-size: 11px; padding: 6px }
+  .gallery-mode #about { font-size: 11px; padding: 6px }
+  #stick, #illustrate { --space: 10px; --size: 112px }
+  #illustrate { min-width: 108px; padding: 9px }
+}
+@media (max-height: 520px) {
+  .gallery-mode header { top: 8px }
+  .gallery-mode footer { bottom: 4px; gap: 3px }
+  .gallery-mode .actions { padding: 3px; gap: 2px }
+  .gallery-mode .actions button { padding: 5px 8px; font-size: 11px }
+  .gallery-guide { top: 10px; padding: 7px 9px }
+  .gallery-guide span { display: none !important }
+  .gallery-guide strong { margin: 0; font-size: 12px }
+  #stick, #illustrate { bottom: 60px; --size: 100px }
+  #illustrate { margin-bottom: 14px; min-width: 100px; padding: 10px }
+}
+@media (max-height: 520px) and (max-width: 680px) {
+  .gallery-guide { top: 56px }
+}
+
+@media (pointer: coarse), (max-width: 720px) {
+  .gallery-guide .tap-tip { display: block; margin-top: 4px; color: #fbd2ac }
+}
+@media (max-height: 520px) {
+  .gallery-guide .tap-tip { display: block !important; margin-top: 2px }
+}
+@media (prefers-reduced-motion: reduce) {
+  #illustrate:active { transform: none }
+}
+@media (pointer: coarse) and (min-width: 721px) and (min-height: 521px) and (max-height: 720px) {
+  .gallery-guide { top: 12px; padding: 7px 10px }
+  .gallery-guide .touch-tip:not(.tap-tip) { display: none }
+}

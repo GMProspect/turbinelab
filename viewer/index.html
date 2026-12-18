@@ -1,0 +1,33 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="prototype-project" content="turbine"><meta name="description" content="TurbineLab: prototipo físico y entorno experimental para el estudio de turbomáquinas e instrumentación. Demostración pública de alcance limitado."><title>TurbineLab · Estudio experimental</title><link rel="stylesheet" href="style-5c9f387758ac7338.css"><link rel="stylesheet" href="./vitrina.css?v=2"><link rel="icon" href="data:,"></head><body>
+<div id="viewport"></div>
+<header class="ui"><a href="#" class="brand"><span class="mark">P↗</span><div id="project-title">TurbineLab</div></a><div class="header-actions"><button id="about" aria-haspopup="dialog" aria-controls="project-overview">Sobre el proyecto</button><button id="fullscreen">Pantalla completa ↗</button></div></header>
+<aside class="intro ui"><span class="eyebrow">PRESENTACIÓN DEL PROTOTIPO</span><h1>Estudio de <br>turbomáquinas<span>.</span></h1><p class="project-summary">Banco físico y entorno experimental de estudio.<br><strong>Demostración pública de alcance limitado.</strong></p><p id="help">Arrastra para girar · rueda para acercar</p><nav><button data-view="0" class="active">01 <span>Vista general</span></button><button data-view="1">02 <span>Vista cercana</span></button><button data-view="2">03 <span>Vista lateral</span></button><button data-view="3">04 <span>Vista superior</span></button><button data-view="4">05 <span>Otra perspectiva</span></button></nav></aside>
+<section class="immersive-card ui"><span class="eyebrow">OTRA FORMA DE EXPLORAR</span><h2>Exploración inmersiva.</h2><button id="ar" disabled>Ver en tu espacio ↗</button><button id="vr" disabled>Entrar con gafas ↗</button><button id="env" title="Cambiar entorno 360°">Entorno: Estudio</button><p id="xr-status" role="status">Comprobando disponibilidad…</p></section>
+<footer class="ui"><div class="actions"><button id="run" class="primary">Animar</button><button id="speed" title="Velocidad ilustrativa">1×</button><button id="walk">Recorrer</button><button id="tour" title="Recorrido automático de vistas">Tour</button><button id="audio" aria-pressed="false" title="Activar o silenciar sonido ilustrativo">Audio</button><button id="home" aria-label="Vista general" title="Restablecer vista">↺</button></div><span>GUSTAVO MATHEUS · PRESENTACIÓN VISUAL</span></footer>
+<section id="gallery" class="ui" aria-label="Vitrina en primera persona" hidden>
+  <div class="gallery-guide">
+    <strong>Vitrina · Demostración limitada</strong>
+    <span class="desktop-tip">WASD o flechas · Arrastra para mirar · Acércate al pulsador rojo</span>
+    <span class="touch-tip">Camina con el círculo · Desliza para mirar</span>
+    <span class="touch-tip tap-tip">Acércate y toca el pulsador rojo</span>
+  </div>
+  <div id="stick" aria-label="Control de movimiento" role="group">
+    <span></span>
+    <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M45 13L50 8L55 13M45 87L50 92L55 87M13 45L8 50L13 55M87 45L92 50L87 55"/></svg>
+  </div>
+  <button id="illustrate" aria-pressed="false" hidden>
+    <kbd>F</kbd><span>Animar</span><small>Solo ilustración</small>
+  </button>
+</section>
+<div id="xr-overlay" hidden><p role="status"></p><div><button data-place>Colocar aquí</button><button data-size=".8">−</button><button data-size="1.25">+</button><button data-exit>Salir</button></div></div>
+<dialog id="project-overview" aria-labelledby="overview-title">
+<form method="dialog" class="overview-heading"><span class="eyebrow">TURBINELAB / EL PROYECTO</span><button aria-label="Cerrar información del proyecto" autofocus>Cerrar ×</button></form>
+<h2 id="overview-title">Banco experimental<br>de turbomáquinas.</h2>
+<p class="overview-lead">TurbineLab es un proyecto de instrumentación y estudio experimental de turbinas. Integra un prototipo físico con herramientas privadas de simulación, programación y análisis.</p>
+<section><h3>Base experimental</h3><p>El prototipo está mecánicamente ensamblado. El desarrollo combina esta base física con herramientas de estudio, programación y análisis de respuestas simuladas.</p></section>
+<section><h3>Entorno de estudio</h3><p>El desarrollo privado incluye montaje modular, escenarios configurables y experimentos programables. Sus herramientas permiten examinar respuestas simuladas, visualizar resultados y analizar registros de estudio.</p></section>
+<section class="overview-boundary"><h3>Demostración pública limitada</h3><p>La escena mostrada es una versión deliberadamente limitada del proyecto. Permite exploración espacial e interacción ilustrativa; las herramientas completas de estudio se conservan en privado.</p><p>La identificación y selección de componentes, los diseños de conexión, la documentación de ingeniería y los detalles de implementación permanecen privados para proteger el trabajo del proyecto.</p></section>
+<section><h3>Alcance de la representación</h3><p>Las animaciones no son lecturas en vivo del banco físico, no accionan equipos y no demuestran generación eléctrica medida. La interacción inmersiva se ha verificado con gafas y mandos emulados; no se ha probado con gafas físicas.</p></section>
+<p class="overview-footer">Gustavo Matheus · Desarrollo e integración del proyecto</p>
+</dialog>
+<div id="loading"><span>P / 3D</span><h2>Preparando la presentación</h2></div><div id="error" role="alert" hidden></div><script type="module" src="app-5d9728be4b5e0ede.js?vitrina=2"></script></body></html>
